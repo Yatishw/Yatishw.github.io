@@ -215,6 +215,15 @@ body {
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€ Skills â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .skills__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.skills-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; color: var(--text, #dbe4f0); }
+.skills-table th, .skills-table td { padding: 1rem 1.1rem; border-bottom: 1px solid rgba(148, 163, 184, .2); text-align: left; vertical-align: top; line-height: 1.65; }
+.skills-table th { width: 25%; color: var(--accent, #60a5fa); font-weight: 700; }
+.skills-table td { color: var(--muted, #a8b4c5); }
+@media (max-width: 640px) {
+  .skills-table th, .skills-table td { display: block; width: 100%; padding: .65rem .75rem; }
+  .skills-table th { padding-bottom: .15rem; border-bottom: 0; }
+  .skills-table td { padding-top: .15rem; }
+}
 .skill-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1.3rem 1.4rem; box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease;

@@ -24,24 +24,31 @@
     });
   }
 
-  // Hybrid underline title ? full titles only, with subtle fade and underline.
+  // Word-by-word typewriter ? complete words only, no partial-letter typing.
   var typingEl = document.getElementById('typing');
-  var underline = document.querySelector('.role-underline');
   if (typingEl) {
     var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
-    var i = 0;
-    typingEl.textContent = roles[i];
-    if (!reduceMotion) {
-      setInterval(function () {
-        typingEl.style.opacity = '0';
-        if (underline) underline.style.transform = 'scaleX(0)';
+    var roleIndex = 0;
+
+    function typeRole(roleIndex, wordIndex) {
+      var words = roles[roleIndex].split(' ');
+      if (wordIndex <= words.length) {
+        typingEl.textContent = words.slice(0, wordIndex).join(' ');
+        setTimeout(function () { typeRole(roleIndex, wordIndex + 1); }, 420);
+      } else {
         setTimeout(function () {
-          i = (i + 1) % roles.length;
-          typingEl.textContent = roles[i];
-          typingEl.style.opacity = '1';
-          if (underline) underline.style.transform = 'scaleX(1)';
-        }, 260);
-      }, 2200);
+          roleIndex = (roleIndex + 1) % roles.length;
+          typingEl.textContent = '';
+          typeRole(roleIndex, 1);
+        }, 1500);
+      }
+    }
+
+    typingEl.textContent = '';
+    if (!reduceMotion) {
+      typeRole(0, 1);
+    } else {
+      typingEl.textContent = 'SOC Analyst';
     }
   }
 

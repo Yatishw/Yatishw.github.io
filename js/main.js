@@ -24,20 +24,24 @@
     });
   }
 
-  // Professional fade between analyst roles ? no partial-word typing.
+  // Slide-fade between analyst roles ? no partial-word typing.
   var typingEl = document.getElementById('typing');
   if (typingEl) {
     var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
     var i = 0;
     typingEl.textContent = roles[i];
     if (!reduceMotion) {
-      typingEl.style.transition = 'opacity 260ms ease';
+      typingEl.style.transition = 'opacity 260ms ease, transform 260ms ease';
       setInterval(function () {
         typingEl.style.opacity = '0';
+        typingEl.style.transform = 'translateY(-6px)';
         setTimeout(function () {
           i = (i + 1) % roles.length;
           typingEl.textContent = roles[i];
+          typingEl.style.transform = 'translateY(6px)';
+          typingEl.offsetHeight;
           typingEl.style.opacity = '1';
+          typingEl.style.transform = 'translateY(0)';
         }, 260);
       }, 2200);
     }

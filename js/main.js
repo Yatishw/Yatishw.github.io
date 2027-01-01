@@ -24,32 +24,23 @@
     });
   }
 
-  // Typing animation — the original site's signature roles
+  // Professional fade between analyst roles ? no partial-word typing.
   var typingEl = document.getElementById('typing');
-  if (typingEl && !reduceMotion) {
+  if (typingEl) {
     var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
-    var i = 0, j = 0, deleting = false, current = '';
-    (function type() {
-      var full = roles[i];
-      if (!deleting) {
-        current = full.slice(0, ++j);
-      } else {
-        current = full.slice(0, --j);
-      }
-      typingEl.textContent = current;
-      if (!deleting && j === full.length) {
-        deleting = true;
-        return setTimeout(type, 1400);
-      }
-      if (deleting && j === 0) {
-        deleting = false;
-        i = (i + 1) % roles.length;
-        return setTimeout(type, 250);
-      }
-      setTimeout(type, deleting ? 35 : 70);
-    })();
-  } else if (typingEl) {
-    typingEl.textContent = 'SOC Analyst';
+    var i = 0;
+    typingEl.textContent = roles[i];
+    if (!reduceMotion) {
+      typingEl.style.transition = 'opacity 260ms ease';
+      setInterval(function () {
+        typingEl.style.opacity = '0';
+        setTimeout(function () {
+          i = (i + 1) % roles.length;
+          typingEl.textContent = roles[i];
+          typingEl.style.opacity = '1';
+        }, 260);
+      }, 2200);
+    }
   }
 
   // Duplicate marquee content for a seamless infinite loop

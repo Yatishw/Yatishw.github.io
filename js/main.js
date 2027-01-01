@@ -24,31 +24,26 @@
     });
   }
 
-  // Word-by-word typewriter ? complete words only, no partial-letter typing.
+  // Slide-fade between analyst roles ? no partial-word typing.
   var typingEl = document.getElementById('typing');
   if (typingEl) {
     var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
-    var roleIndex = 0;
-
-    function typeRole(roleIndex, wordIndex) {
-      var words = roles[roleIndex].split(' ');
-      if (wordIndex <= words.length) {
-        typingEl.textContent = words.slice(0, wordIndex).join(' ');
-        setTimeout(function () { typeRole(roleIndex, wordIndex + 1); }, 420);
-      } else {
-        setTimeout(function () {
-          roleIndex = (roleIndex + 1) % roles.length;
-          typingEl.textContent = '';
-          typeRole(roleIndex, 1);
-        }, 1500);
-      }
-    }
-
-    typingEl.textContent = '';
+    var i = 0;
+    typingEl.textContent = roles[i];
     if (!reduceMotion) {
-      typeRole(0, 1);
-    } else {
-      typingEl.textContent = 'SOC Analyst';
+      typingEl.style.transition = 'opacity 260ms ease, transform 260ms ease';
+      setInterval(function () {
+        typingEl.style.opacity = '0';
+        typingEl.style.transform = 'translateY(-6px)';
+        setTimeout(function () {
+          i = (i + 1) % roles.length;
+          typingEl.textContent = roles[i];
+          typingEl.style.transform = 'translateY(6px)';
+          typingEl.offsetHeight;
+          typingEl.style.opacity = '1';
+          typingEl.style.transform = 'translateY(0)';
+        }, 260);
+      }, 2200);
     }
   }
 

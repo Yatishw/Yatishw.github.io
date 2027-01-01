@@ -24,20 +24,6 @@
     });
   }
 
-  // Minimal static style ? full titles only, subtle blue emphasis.
-  var typingEl = document.getElementById('typing');
-  if (typingEl) {
-    var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
-    var i = 0;
-    typingEl.textContent = roles[i];
-    if (!reduceMotion) {
-      setInterval(function () {
-        i = (i + 1) % roles.length;
-        typingEl.textContent = roles[i];
-      }, 2200);
-    }
-  }
-
   // Duplicate marquee content for a seamless infinite loop
   document.querySelectorAll('.marquee__track').forEach(function (track) {
     track.innerHTML += track.innerHTML;

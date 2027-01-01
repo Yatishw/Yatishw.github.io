@@ -187,7 +187,7 @@ body {
 .stat { text-align: center; padding: .4rem .5rem; }
 .stat + .stat { border-left: 1px solid rgba(219,231,255,.1); }
 .stat__num { display: block; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
-.stat-dot { color: var(--accent); display: inline-block; margin-left: .1em; }
+.stat-dot { display: inline-block; width: .4em; height: .4em; margin: 0 .15em; vertical-align: middle; border: 2px solid var(--accent); border-radius: 50%; }
 
 .stat__label { font-size: .8rem; color: #9fb4d8; }
 

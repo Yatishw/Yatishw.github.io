@@ -24,6 +24,27 @@
     });
   }
 
+  // Hybrid underline title ? full titles only, with subtle fade and underline.
+  var typingEl = document.getElementById('typing');
+  var underline = document.querySelector('.role-underline');
+  if (typingEl) {
+    var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
+    var i = 0;
+    typingEl.textContent = roles[i];
+    if (!reduceMotion) {
+      setInterval(function () {
+        typingEl.style.opacity = '0';
+        if (underline) underline.style.transform = 'scaleX(0)';
+        setTimeout(function () {
+          i = (i + 1) % roles.length;
+          typingEl.textContent = roles[i];
+          typingEl.style.opacity = '1';
+          if (underline) underline.style.transform = 'scaleX(1)';
+        }, 260);
+      }, 2200);
+    }
+  }
+
   // Duplicate marquee content for a seamless infinite loop
   document.querySelectorAll('.marquee__track').forEach(function (track) {
     track.innerHTML += track.innerHTML;

@@ -27,7 +27,7 @@
   // Typing animation — the original site's signature roles
   var typingEl = document.getElementById('typing');
   if (typingEl && !reduceMotion) {
-    var roles = ['SOC Analyst.', 'Threat Analyst.', 'Vulnerability Analyst.'];
+    var roles = ['SOC Analyst', 'Threat Analyst', 'Vulnerability Analyst'];
     var i = 0, j = 0, deleting = false, current = '';
     (function type() {
       var full = roles[i];
@@ -49,7 +49,7 @@
       setTimeout(type, deleting ? 35 : 70);
     })();
   } else if (typingEl) {
-    typingEl.textContent = 'SOC Analyst.';
+    typingEl.textContent = 'SOC Analyst';
   }
 
   // Duplicate marquee content for a seamless infinite loop
